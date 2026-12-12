@@ -1,10 +1,26 @@
+import { useEffect, useState } from "react";
 
 function Homepage() {
 
+    const [value,setValue] = useState(0)
+
+
+    useEffect(()=> {
+        console.log('Composant monté');
+        
+    },[value])
+
+
+    function changeValue(){
+        setValue((v) => v+1)
+    }
 
     return (
         <>
             <h1 className="mt-3 text-center">Homepage</h1>
+
+            <p>Value : {value}</p>
+            <button onClick={changeValue}>Change</button>
 
             <div className="card w-75 text-center mt-3">
                 <h2>React</h2>
